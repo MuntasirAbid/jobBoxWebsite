@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 import meeting from "../assets/meeting.jpg";
 import { BsArrowRightShort, BsArrowReturnRight } from "react-icons/bs";
@@ -8,12 +8,11 @@ import { useSelector } from "react-redux";
 import { toast } from "react-hot-toast";
 import { useForm } from "react-hook-form";
 const JobDetails = () => {
-  const [reply, setReply] = useState()
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate()
   const { id } = useParams()
   const { register, handleSubmit, reset } = useForm();
-  const { data, isLoading, isError } = useJobByIdQuery(id, { pollingInterval: 1000 })
+  const { data, isLoading, isError } = useJobByIdQuery(id, { pollingInterval: 10000 })
   const {
     companyName,
     position,
@@ -28,50 +27,53 @@ const JobDetails = () => {
     overview,
     queries,
     _id,
+    isOwner,
+    hasApplied,
   } = data?.data || {};
 
   const [apply] = useApplyMutation()
   const [sendQuestion] = useQuestionMutation()
   const [sendReply] = useReplyMutation()
 
-  const handleApply = () => {
+  const showError = (error) => toast.error(error.data?.message || "Something went wrong")
 
+  const handleApply = async () => {
+    if (!user.email) {
+      return navigate('/login', { state: { path: `/job-details/${id}` } })
+    }
     if (user.role === "employer") {
       return toast.error("You need a candidate account to apply for jobs")
     }
-
-    if (user.role === "") {
+    if (!user.role) {
       toast.error('Create a candidate account to apply for jobs')
-      navigate('/register')
-      return;
+      return navigate('/register')
     }
-
-    const data = {
-      userId: user._id,
-      email: user.email,
-      jobId: _id,
+    try {
+      await apply({ jobId: _id }).unwrap()
+      toast.success('Application done successfully!!')
+    } catch (error) {
+      showError(error)
     }
-    apply(data)
-    toast.success('Application done successfully!!')
   }
 
-  const handleQuestion = (data) => {
-    const queData = {
-      ...data,
-      userId: user._id,
-      email: user.email,
-      jobId: _id,
+  const handleQuestion = async ({ question }) => {
+    try {
+      await sendQuestion({ question, jobId: _id }).unwrap()
+      reset()
+    } catch (error) {
+      showError(error)
     }
-    sendQuestion(queData)
-    reset()
   }
 
-  const handleReply = (id) => {
-    const data = {
-      reply,
-      userId: id
+  const handleReply = async (event, queryIndex) => {
+    event.preventDefault()
+    const form = event.target
+    try {
+      await sendReply({ jobId: _id, queryIndex, reply: form.reply.value }).unwrap()
+      form.reset()
+    } catch (error) {
+      showError(error)
     }
-    sendReply(data)
   }
 
   return (
@@ -83,7 +85,9 @@ const JobDetails = () => {
         <div className='space-y-5'>
           <div className='flex justify-between items-center mt-5'>
             <h1 className='text-xl font-semibold text-primary'>{position}</h1>
-            <button onClick={handleApply} className='btn'>Apply</button>
+            <button onClick={handleApply} disabled={hasApplied} className='btn'>
+              {hasApplied ? "Applied" : "Apply"}
+            </button>
           </div>
           <div>
             <h1 className='text-primary text-lg font-medium mb-3'>Overview</h1>
@@ -131,29 +135,25 @@ const JobDetails = () => {
               General Q&A
             </h1>
             <div className='text-primary my-2'>
-              {queries?.map(({ question, email, reply, id }) => (
-                <div>
+              {queries?.map(({ question, email, reply }, queryIndex) => (
+                <div key={queryIndex}>
                   <small>{email}</small>
                   <p className='text-lg font-medium'>{question}</p>
-                  {reply?.map((item) => (
-                    <p className='flex items-center gap-2 relative left-5'>
+                  {reply?.map((item, index) => (
+                    <p key={index} className='flex items-center gap-2 relative left-5'>
                       <BsArrowReturnRight /> {item}
                     </p>
                   ))}
 
-                  {user.role === "employer" && <div className='flex gap-3 my-5'>
-                    <input placeholder='Reply' type='text' className='w-full'
-                      onBlur={(e) => setReply(e.target.value)}
-                    />
-
+                  {isOwner && <form className='flex gap-3 my-5' onSubmit={(e) => handleReply(e, queryIndex)}>
+                    <input name='reply' placeholder='Reply' type='text' className='w-full' required />
                     <button
                       className='shrink-0 h-14 w-14 bg-primary/10 border border-primary hover:bg-primary rounded-full transition-all  grid place-items-center text-primary hover:text-white'
-                      type='button'
-                      onClick={() => handleReply(id)}
+                      type='submit'
                     >
                       <BsArrowRightShort size={30} />
                     </button>
-                  </div>}
+                  </form>}
                 </div>
               ))}
             </div>
@@ -166,6 +166,7 @@ const JobDetails = () => {
                   type='text'
                   className='w-full'
                   {...register("question")}
+                  required
                 />
                 <button
                   className='shrink-0 h-14 w-14 bg-primary/10 border border-primary hover:bg-primary rounded-full transition-all  grid place-items-center text-primary hover:text-white'

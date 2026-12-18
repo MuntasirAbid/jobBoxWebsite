@@ -16,6 +16,7 @@ const jobApi = apiSlice.injectEndpoints({
                 method: "PATCH",
                 body: data,
             }),
+            invalidatesTags: ["job", "applied"],
         }),
         question: builder.mutation({
             query: (data) => ({
@@ -41,10 +42,10 @@ const jobApi = apiSlice.injectEndpoints({
             providesTags: ["jobs"],
         }),
         getAppliedJobs: builder.query({
-            query: (email) => ({
-                url: `/applied-jobs/${email}`,
-
+            query: () => ({
+                url: '/applied-jobs',
             }),
+            providesTags: ["applied"],
 
         }),
         jobById: builder.query({

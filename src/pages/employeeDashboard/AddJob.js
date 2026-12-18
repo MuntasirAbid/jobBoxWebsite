@@ -2,12 +2,13 @@ import React from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { FiTrash } from "react-icons/fi";
 import { useSelector } from "react-redux";
+import { toast } from "react-hot-toast";
 import { usePostJobMutation } from "../../features/job/jobApi";
 
 const AddJob = () => {
   const { companyName } = useSelector((state) => state.auth.user)
-  const [postJob, { isLoading, isError }] = usePostJobMutation();
-  const { handleSubmit, register, control } = useForm({
+  const [postJob, { isLoading }] = usePostJobMutation();
+  const { handleSubmit, register, control, reset } = useForm({
     defaultValues: {
       companyName
     }
@@ -28,9 +29,21 @@ const AddJob = () => {
     remove: reqRemove,
   } = useFieldArray({ control, name: "requirements" });
 
-  const onSubmit = (data) => {
-    console.log(data);
-    postJob({ ...data, applicants: [], queries: [] })
+  // The server sets the company from the employer's profile.
+  const onSubmit = async ({ companyName: _, ...job }) => {
+    const filled = (list) => (list || []).filter((item) => item.trim());
+    try {
+      await postJob({
+        ...job,
+        skills: filled(job.skills),
+        responsibilities: filled(job.responsibilities),
+        requirements: filled(job.requirements),
+      }).unwrap();
+      toast.success("Job posted");
+      reset();
+    } catch (error) {
+      toast.error(error.data?.message || "Could not post the job");
+    }
   };
 
   return (
@@ -46,7 +59,7 @@ const AddJob = () => {
           <label className='mb-2' htmlFor='position'>
             Position
           </label>
-          <input type='text' id='position' {...register("position")} />
+          <input type='text' id='position' {...register("position")} required />
         </div>
         <div className='flex flex-col w-full max-w-xs'>
           <label className='mb-2' htmlFor='companyName'>
@@ -64,13 +77,13 @@ const AddJob = () => {
           <label className='mb-2' htmlFor='experience'>
             Experience
           </label>
-          <input type='text' id='experience' {...register("experience")} />
+          <input type='text' id='experience' {...register("experience")} required />
         </div>
         <div className='flex flex-col w-full max-w-xs'>
           <label className='mb-2' htmlFor='workLevel'>
             Work Level
           </label>
-          <input type='text' id='workLevel' {...register("workLevel")} />
+          <input type='text' id='workLevel' {...register("workLevel")} required />
         </div>
         <div className='flex flex-col w-full max-w-xs'>
           <label className='mb-2' htmlFor='employmentType'>
@@ -79,27 +92,27 @@ const AddJob = () => {
           <input
             type='text'
             id='employmentType'
-            {...register("employmentType")}
+            {...register("employmentType")} required
           />
         </div>
         <div className='flex flex-col w-full max-w-xs'>
           <label className='mb-2' htmlFor='salaryRange'>
             Salary Range
           </label>
-          <input type='text' id='salaryRange' {...register("salaryRange")} />
+          <input type='text' id='salaryRange' {...register("salaryRange")} required />
         </div>
         <div className='flex flex-col w-full'>
           <label className='mb-2' htmlFor='location'>
             Location
           </label>
-          <input type='text' id='location' {...register("location")} />
+          <input type='text' id='location' {...register("location")} required />
         </div>
         <hr className='w-full mt-2 bg-black' />
         <div className='flex flex-col w-full'>
           <label className='mb-2' htmlFor='overview'>
             Overview
           </label>
-          <textarea rows={8} {...register("overview")} id='overview' />
+          <textarea rows={8} {...register("overview")} required id='overview' />
         </div>
         <div className='flex flex-col w-full'>
           <label className='mb-2'>Skills</label>
@@ -214,7 +227,7 @@ const AddJob = () => {
         </div>
 
         <div className='flex justify-end items-center w-full mt-3'>
-          <button className='btn' type='submit'>
+          <button className='btn' type='submit' disabled={isLoading}>
             Submit
           </button>
         </div>
