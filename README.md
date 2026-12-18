@@ -12,6 +12,13 @@ API: [jobBoxWebsite-server](https://github.com/MuntasirAbid/jobBoxWebsite-server
 - Employers post jobs and reply to questions on their own listings
 - Candidates apply once per job, track applications and ask questions
 
+## Try it
+
+| Role | Email | Password |
+| ---- | ----- | -------- |
+| Employer | `employer.demo@example.com` | `Demo@12345` |
+| Candidate | `candidate.demo@example.com` | `Demo@12345` |
+
 ## Run it
 
 Start the API first, then:
