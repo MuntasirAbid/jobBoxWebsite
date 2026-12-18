@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-hot-toast";
 import { FaChevronLeft } from "react-icons/fa";
 import { useRegisterMutation } from "../../features/auth/authApi";
 import { useSelector } from "react-redux";
@@ -9,14 +10,10 @@ import { useSelector } from "react-redux";
 const EmployerRegistration = () => {
 
   const { user: { email } } = useSelector((state) => state.auth)
-  const { handleSubmit, register, control } = useForm({
-    defaultValues: {
-      email,
-    }
-  });
+  const { handleSubmit, register, control } = useForm();
   const term = useWatch({ control, name: "term" });
   const navigate = useNavigate();
-  const [postUser, { isLoading, isError }] = useRegisterMutation()
+  const [postUser, { isLoading }] = useRegisterMutation()
 
 
   const businessCategory = [
@@ -42,9 +39,14 @@ const EmployerRegistration = () => {
 
   const employeeRange = ["1 - 10", "11 - 50", "51 - 100", "Above 100"];
 
-  const onSubmit = (data) => {
-    console.log(data);
-    postUser({ ...data, role: "employer" })
+  const onSubmit = async (data) => {
+    try {
+      await postUser({ ...data, role: "employer" }).unwrap();
+      toast.success("Your profile is ready");
+      navigate("/dashboard");
+    } catch (error) {
+      toast.error(error.data?.message || "Could not save your profile");
+    }
   };
 
   return (
@@ -61,24 +63,24 @@ const EmployerRegistration = () => {
           className='bg-secondary/20 shadow-lg p-10 rounded-2xl flex flex-wrap gap-3 max-w-3xl justify-between'
           onSubmit={handleSubmit(onSubmit)}
         >
-          <h1 className='w-full text-2xl text-primary mb-5'>Candidate</h1>
+          <h1 className='w-full text-2xl text-primary mb-5'>Employer</h1>
           <div className='flex flex-col w-full max-w-xs'>
             <label className='mb-2' htmlFor='firstName'>
               First Name
             </label>
-            <input type='text' id='firstName' {...register("firstName")} />
+            <input type='text' id='firstName' {...register("firstName")} required />
           </div>
           <div className='flex flex-col w-full max-w-xs'>
             <label className='mb-2' htmlFor='lastName'>
               Last Name
             </label>
-            <input type='text' id='lastName' {...register("lastName")} />
+            <input type='text' id='lastName' {...register("lastName")} required />
           </div>
           <div className='flex flex-col w-full max-w-xs'>
             <label className='mb-2' htmlFor='email'>
               Email
             </label>
-            <input disabled className="cursor-not-allowed" type='email' id='email'  {...register("email")} />
+            <input type='email' id='email' value={email} readOnly className='cursor-not-allowed' />
           </div>
           <div className='flex flex-col w-full max-w-xs'>
             <h1 className='mb-3'>Gender</h1>
@@ -123,7 +125,7 @@ const EmployerRegistration = () => {
             <label className='mb-2' htmlFor='companyName'>
               Company's name
             </label>
-            <input type='text' {...register("companyName")} id='companyName' />
+            <input type='text' {...register("companyName")} required id='companyName' />
           </div>
           <div className='flex flex-col w-full max-w-xs'>
             <label className='mb-3' for='employeeRange'>
@@ -171,7 +173,7 @@ const EmployerRegistration = () => {
               />
               <label for='terms'>I agree to terms and conditions</label>
             </div>
-            <button disabled={!term} className='btn' type='submit'>
+            <button disabled={!term || isLoading} className='btn' type='submit'>
               Submit
             </button>
           </div>
