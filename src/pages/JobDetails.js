@@ -7,6 +7,7 @@ import { useApplyMutation, useJobByIdQuery, useQuestionMutation, useReplyMutatio
 import { useSelector } from "react-redux";
 import { toast } from "react-hot-toast";
 import { useForm } from "react-hook-form";
+import Loading from "../components/reusable/Loading";
 const JobDetails = () => {
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate()
@@ -74,6 +75,14 @@ const JobDetails = () => {
     } catch (error) {
       showError(error)
     }
+  }
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
+  if (isError) {
+    return <p className='pt-20 text-center text-red-500'>Could not load this job.</p>;
   }
 
   return (
@@ -205,28 +214,6 @@ const JobDetails = () => {
         <div className='mt-5 rounded-xl bg-primary/10 p-5 text-primary space-y-5'>
           <div>
             <h1 className='font-semibold text-lg'>{companyName}</h1>
-          </div>
-          <div>
-            <p>Company Size</p>
-            <h1 className='font-semibold text-lg'>Above 100</h1>
-          </div>
-          <div>
-            <p>Founded</p>
-            <h1 className='font-semibold text-lg'>2001</h1>
-          </div>
-          <div>
-            <p>Email</p>
-            <h1 className='font-semibold text-lg'>company.email@name.com</h1>
-          </div>
-          <div>
-            <p>Company Location</p>
-            <h1 className='font-semibold text-lg'>Los Angeles</h1>
-          </div>
-          <div>
-            <p>Website</p>
-            <a className='font-semibold text-lg' href='#'>
-              https://website.com
-            </a>
           </div>
         </div>
       </div>
