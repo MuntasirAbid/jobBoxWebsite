@@ -4,12 +4,12 @@ import { useForm, useWatch } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { createUser, googleLogin } from "../features/auth/authSlice";
+import { createUser } from "../features/auth/authSlice";
 const Signup = () => {
-  const { handleSubmit, register, reset, control } = useForm();
+  const { handleSubmit, register, control } = useForm();
   const password = useWatch({ control, name: "password" });
   const confirmPassword = useWatch({ control, name: "confirmPassword" });
-  const { isLoading, email, isError, error } = useSelector((state) => state.auth)
+  const { isLoading, user: { email }, isError, error } = useSelector((state) => state.auth)
   const navigate = useNavigate();
   const [disabled, setDisabled] = useState(true);
   const dispatch = useDispatch();
@@ -40,15 +40,11 @@ const Signup = () => {
   };
 
 
-  const handleGoogleLogin = () => {
-    dispatch(googleLogin());
-  }
-
   useEffect(() => {
     if (!isLoading && email) {
-      navigate('/')
+      navigate('/register')
     }
-  }, [isLoading, email])
+  }, [isLoading, email, navigate])
 
   return (
     <div className='flex h-screen items-center pt-14'>
@@ -69,6 +65,7 @@ const Signup = () => {
                   name='email'
                   id='email'
                   {...register("email")}
+                  required
                 />
               </div>
 
@@ -81,6 +78,9 @@ const Signup = () => {
                   name='password'
                   id='password'
                   {...register("password")}
+                  required
+                  minLength={8}
+                  placeholder='At least 8 characters'
                 />
               </div>
               <div className='flex flex-col items-start'>
@@ -113,13 +113,6 @@ const Signup = () => {
                   </span>
                 </p>
               </div>
-              <button
-                type='button'
-                className='font-bold text-white py-3 rounded-full bg-primary w-full'
-                onClick={handleGoogleLogin}
-              >
-                Login with Google
-              </button>
             </div>
           </form>
         </div>

@@ -1,11 +1,17 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { API_URL, getToken } from './session';
 
 const apiSlice = createApi({
     reducerPath: 'api',
     baseQuery: fetchBaseQuery({
-        baseUrl: process.env.REACT_APP_DEV_URL,
+        baseUrl: API_URL,
+        prepareHeaders: (headers) => {
+            const token = getToken();
+            if (token) headers.set('authorization', `Bearer ${token}`);
+            return headers;
+        },
     }),
-    tagTypes: ['jobs', "job"],
+    tagTypes: ['jobs', 'job', 'applied'],
     endpoints: (builder) => ({})
 });
 

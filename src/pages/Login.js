@@ -3,13 +3,14 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import loginImage from "../assets/login.svg";
-import { googleLogin, loginUser } from "../features/auth/authSlice";
+import { loginUser } from "../features/auth/authSlice";
 const Login = () => {
   const { isLoading, user: { email }, isError, error } = useSelector((state) => state.auth)
-  const { register, handleSubmit, reset } = useForm();
+  const { register, handleSubmit } = useForm();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const dispatch = useDispatch()
 
   const onSubmit = ({ email, password }) => {
@@ -17,26 +18,15 @@ const Login = () => {
 
   };
 
-  const handleGoogleLogin = () => {
-    dispatch(googleLogin());
-  }
-
-  // useEffect(() => {
-  //   if (!isLoading && email) {
-  //     toast.success("Login Successful")
-  //     navigate('/')
-  //   }
-  // }, [isLoading, email])
-
   useEffect(() => {
     if (isError) {
       toast.error(error)
     }
     else if (!isLoading && email) {
       toast.success("Login Successful")
-      navigate('/')
+      navigate(state?.path || '/')
     }
-  }, [isError, error, isLoading, email, navigate])
+  }, [isError, error, isLoading, email, navigate, state])
 
   return (
     <div className='flex h-screen items-center'>
@@ -52,7 +42,7 @@ const Login = () => {
                 <label htmlFor='email' className='ml-5'>
                   Email
                 </label>
-                <input type='email' {...register("email")} id='email' />
+                <input type='email' {...register("email")} id='email' required />
               </div>
               <div className='flex flex-col items-start'>
                 <label htmlFor='password' className='ml-5'>
@@ -61,6 +51,7 @@ const Login = () => {
                 <input
                   type='password'
                   id='password'
+                  required
                   {...register("password")}
                 />
               </div>
@@ -83,13 +74,6 @@ const Login = () => {
                   </span>
                 </p>
               </div>
-              <button
-                type='button'
-                className='font-bold text-white py-3 rounded-full bg-primary w-full'
-                onClick={handleGoogleLogin}
-              >
-                Login with Google
-              </button>
             </div>
           </form>
         </div>

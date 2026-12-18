@@ -1,9 +1,8 @@
-import { signOut } from "firebase/auth";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
+import apiSlice from "../../features/api/apiSlice";
 import { logout } from "../../features/auth/authSlice";
-import auth from "../../firebase/firebase.config";
 
 const Navbar = () => {
   const { pathname } = useLocation();
@@ -11,9 +10,9 @@ const Navbar = () => {
   const dispatch = useDispatch();
 
   const handleSignOut = () => {
-    signOut(auth).then(() => {
-      dispatch(logout());
-    });
+    dispatch(logout());
+    // Drop cached data that belonged to this account.
+    dispatch(apiSlice.util.resetApiState());
   }
 
   return (
