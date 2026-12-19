@@ -5,19 +5,20 @@ import hero3 from "../../assets/hero-03.jpg";
 import { BiSearchAlt } from "react-icons/bi";
 import Badge from "../../components/reusable/Badge";
 import { gsap } from "gsap";
+import { useNavigate } from "react-router-dom";
+import { useGetJobQuery } from "../../features/job/jobApi";
 
 const Landing = () => {
-  const keywords = [
-    "Web Developer",
-    "Web Designer",
-    "Writer",
-    "Fullstack",
-    "Senior",
-    "Team Lead",
-    "Administration",
-    "SQA",
-    "Tester",
+  const keywords = ["React", "Node.js", "Developer", "Designer", "QA", "Remote"];
+
+  const navigate = useNavigate();
+  const jobs = useGetJobQuery().data?.data || [];
+  const stats = [
+    { value: jobs.length, label: "Open positions" },
+    { value: new Set(jobs.map((job) => job.companyName)).size, label: "Companies hiring" },
+    { value: jobs.filter((job) => /remote/i.test(job.location)).length, label: "Remote positions" },
   ];
+  const search = (term) => navigate(`/jobs?q=${encodeURIComponent(term.trim())}`);
 
   const el = useRef();
   const tl = useRef();
@@ -74,8 +75,8 @@ const Landing = () => {
   }, []);
 
   return (
-    <div ref={el} className='h-screen'>
-      <div className='max-w-2xl h-[80vh] rounded-b-full absolute top-0 left-1/2 -translate-x-1/2 overflow-hidden z-0'>
+    <div ref={el} className='min-h-screen pt-14 md:pt-0 md:h-screen'>
+      <div className='hidden md:block w-full max-w-2xl h-[80vh] rounded-b-full absolute top-0 left-1/2 -translate-x-1/2 overflow-hidden z-0'>
         <img
           id='hero1'
           src={hero1}
@@ -97,68 +98,58 @@ const Landing = () => {
       </div>
       <div className='h-full w-full flex items-center z-10 relative'>
         <div className='flex w-full'>
-          <div className='w-1/2 flex flex-col items-start'>
-            <h1 id='hero-title' className='heroElement font-bold text-5xl'>
+          <div className='w-full md:w-1/2 flex flex-col items-start'>
+            <h1 id='hero-title' className='heroElement font-bold text-4xl md:text-5xl'>
               Find the perfect <br /> job for you
             </h1>
             <p id='hero-subtitle' className='mt-5 text-lg'>
-              Search your career opportunity through 12,800 jobs
+              Search open positions and apply in a few clicks
             </p>
-            <div
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                search(e.target.search.value);
+              }}
               id='search-container'
               className='bg-white rounded-full p-3 flex w-full max-w-xl overflow-hidden mt-5  shadow-lg'
             >
               <input
-                className='flex-auto text-lg p-2 border-none outline-none focus:ring-0'
+                className='min-w-0 flex-auto text-lg p-2 border-none outline-none focus:ring-0'
                 type='text'
                 name='search'
                 id='search'
                 placeholder='Job title or Keyword'
               />
               <button
+                type='submit'
+                aria-label='Search'
                 id='search-button'
-                className='p-2 rounded-full bg-primary  h-14 w-14 grid place-items-center'
+                className='shrink-0 p-2 rounded-full bg-primary h-14 w-14 grid place-items-center'
               >
                 <BiSearchAlt size='23' color='white' />
               </button>
-            </div>
+            </form>
             <div className='mt-16'>
               <h2 className='badge-container'>Popular Search</h2>
               <div className='mt-3 max-w-xl flex flex-wrap  gap-3'>
                 {keywords.map((item) => (
-                  <Badge key={item} className='badge'>
-                    {item}
-                  </Badge>
+                  <button key={item} type='button' onClick={() => search(item)}>
+                    <Badge className='badge'>{item}</Badge>
+                  </button>
                 ))}
               </div>
             </div>
           </div>
-          <div className='flex flex-col justify-between '>
-            <div className='statCard rounded-3xl shadow-2xl p-7 bg-white relative left-[80%]'>
-              <div>
-                <span className='text-2xl font-bold'>319 </span>
-                <span>Job offers</span>
+          <div className='hidden md:flex flex-1 flex-col justify-between gap-5'>
+            {stats.map(({ value, label }, index) => (
+              <div
+                key={label}
+                className={`statCard w-fit rounded-3xl shadow-2xl p-7 bg-white relative ${["left-[60%]", "left-[40%]", "left-[20%]"][index]}`}
+              >
+                <span className='text-2xl font-bold'>{value}</span>
+                <p className='font-light text-gray-500'>{label}</p>
               </div>
-              <p className='font-light text-gray-500'>
-                In Business Development
-              </p>
-            </div>
-            <div className='statCard rounded-3xl shadow-2xl p-7 bg-white relative left-[60%]'>
-              <div>
-                <span className='text-2xl font-bold'>265 </span>
-                <span>Job offers</span>
-              </div>
-              <p className='font-light text-gray-500'>
-                In Marketing & Communication
-              </p>
-            </div>
-            <div className='statCard rounded-3xl shadow-2xl p-7 bg-white relative left-[40%]'>
-              <div>
-                <span className='text-2xl font-bold'>324 </span>
-                <span>Job offers</span>
-              </div>
-              <p className='font-light text-gray-500'>In Project Management</p>
-            </div>
+            ))}
           </div>
         </div>
       </div>
