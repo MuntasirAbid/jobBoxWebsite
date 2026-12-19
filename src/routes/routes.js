@@ -12,6 +12,9 @@ import AddJob from "../pages/employeeDashboard/AddJob";
 import EmployerDashboard from "../pages/employeeDashboard/EmployerDashboard";
 import CandidateDashboard from "../pages/candidateDashboard/CandidateDashboard";
 import AppliedJobs from "../pages/candidateDashboard/AppliedJobs";
+import DashboardHome from "../pages/DashboardHome";
+import NotFound from "../pages/NotFound";
+import RoleRoute from "../utils/RoleRoute";
 
 const routes = createBrowserRouter([
   {
@@ -65,22 +68,30 @@ const routes = createBrowserRouter([
     ),
     children: [
       {
+        index: true,
+        element: <DashboardHome />,
+      },
+      {
         path: "applied-jobs",
-        element: <AppliedJobs></AppliedJobs>,
+        element: <RoleRoute role="candidate"><AppliedJobs></AppliedJobs></RoleRoute>,
       },
       {
         path: "add-job",
-        element: <AddJob />,
+        element: <RoleRoute role="employer"><AddJob /></RoleRoute>,
       },
       {
         path: "employer",
-        element: <EmployerDashboard />,
+        element: <RoleRoute role="employer"><EmployerDashboard /></RoleRoute>,
       },
       {
         path: "candidate",
-        element: <CandidateDashboard />,
+        element: <RoleRoute role="candidate"><CandidateDashboard /></RoleRoute>,
       },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 
