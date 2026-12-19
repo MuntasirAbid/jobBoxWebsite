@@ -17,23 +17,19 @@ const CandidateDashboard = () => {
   const open = (all.data?.data || []).filter((job) => !mine.some((m) => m._id === job._id));
 
   return (
-    <div className='p-5 space-y-5'>
-      <div>
-        <h1 className='text-xl font-semibold text-primary'>Welcome, {firstName}</h1>
-        <p className='text-gray-500 break-words'>{[email, city, country].filter(Boolean).join(" · ")}</p>
+    <>
+      <p className='eyebrow break-words'>{[email, [city, country].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</p>
+      <h1 className='mt-3 text-5xl md:text-6xl'>Welcome back, <em className='text-primary'>{firstName}.</em></h1>
+      <div className='mt-10 grid gap-5 sm:grid-cols-2'>
+        <Stat label='Applications sent' value={mine.length} to='/dashboard/applied-jobs' action='View' />
+        <Stat label="Roles you haven't applied to" value={open.length} to='/jobs' action='Explore' accent />
       </div>
-      <div className='grid gap-3 sm:grid-cols-2'>
-        <Stat label='Applications sent' value={mine.length} />
-        <Stat label='Jobs you have not applied to' value={open.length} />
+      <div className='mb-2 mt-14 flex items-end justify-between'>
+        <h2 className='text-4xl'>Jobs to explore</h2>
+        <Link to='/jobs' className='border-b border-current text-[15px] font-medium'>See all</Link>
       </div>
-      <div className='flex justify-between items-center'>
-        <h2 className='text-lg font-medium text-primary'>Jobs to explore</h2>
-        <Link className='text-primary underline' to='/jobs'>See all</Link>
-      </div>
-      <div className='grid gap-5 lg:grid-cols-2'>
-        {open.slice(-4).reverse().map((job) => <JobCard key={job._id} jobData={job} />)}
-      </div>
-    </div>
+      {open.slice(-4).reverse().map((job) => <JobCard key={job._id} jobData={job} />)}
+    </>
   );
 };
 

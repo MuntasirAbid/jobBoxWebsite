@@ -2,83 +2,45 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-
-import { useLocation, useNavigate } from "react-router-dom";
-import loginImage from "../assets/login.svg";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import AuthLayout from "../components/layout/AuthLayout";
 import { loginUser } from "../features/auth/authSlice";
+
 const Login = () => {
-  const { isLoading, user: { email }, isError, error } = useSelector((state) => state.auth)
+  const { isLoading, user: { email }, isError, error } = useSelector((state) => state.auth);
   const { register, handleSubmit } = useForm();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
-  const onSubmit = ({ email, password }) => {
-    dispatch(loginUser({ email, password }))
-
-  };
+  const onSubmit = ({ email, password }) => dispatch(loginUser({ email, password }));
 
   useEffect(() => {
     if (isError) {
-      toast.error(error)
+      toast.error(error);
+    } else if (!isLoading && email) {
+      toast.success("Login Successful");
+      navigate(state?.path || "/");
     }
-    else if (!isLoading && email) {
-      toast.success("Login Successful")
-      navigate(state?.path || '/')
-    }
-  }, [isError, error, isLoading, email, navigate, state])
+  }, [isError, error, isLoading, email, navigate, state]);
 
   return (
-    <div className='flex h-screen items-center'>
-      <div className='hidden md:block md:w-1/2'>
-        <img src={loginImage} className='h-full w-full' alt='' />
-      </div>
-      <div className='w-full md:w-1/2 grid place-items-center px-4'>
-        <div className='bg-[#FFFAF4] rounded-lg grid place-items-center p-10'>
-          <h1 className='mb-10 font-medium text-2xl'>Login</h1>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className='space-y-3'>
-              <div className='flex flex-col items-start'>
-                <label htmlFor='email' className='ml-5'>
-                  Email
-                </label>
-                <input type='email' {...register("email")} id='email' required />
-              </div>
-              <div className='flex flex-col items-start'>
-                <label htmlFor='password' className='ml-5'>
-                  Password
-                </label>
-                <input
-                  type='password'
-                  id='password'
-                  required
-                  {...register("password")}
-                />
-              </div>
-              <div className='relative !mt-8'>
-                <button
-                  type='submit'
-                  className='font-bold text-white py-3 rounded-full bg-primary w-full'
-                >
-                  Login
-                </button>
-              </div>
-              <div>
-                <p>
-                  Don't have an account?{" "}
-                  <span
-                    className='text-primary hover:underline cursor-pointer'
-                    onClick={() => navigate("/signup")}
-                  >
-                    Sign up
-                  </span>
-                </p>
-              </div>
-            </div>
-          </form>
+    <AuthLayout title='Welcome back' subtitle='Sign in to track applications and ask questions.'>
+      <form className='flex flex-col gap-5' onSubmit={handleSubmit(onSubmit)}>
+        <div>
+          <label className='lbl' htmlFor='email'>Email</label>
+          <input className='field' type='email' id='email' placeholder='you@example.com' {...register("email")} required />
         </div>
-      </div>
-    </div>
+        <div>
+          <label className='lbl' htmlFor='password'>Password</label>
+          <input className='field' type='password' id='password' required {...register("password")} />
+        </div>
+        <button type='submit' className='btn mt-2' disabled={isLoading}>Sign in</button>
+        <p className='mt-2 text-center text-[15px] text-body'>
+          New to JobBox? <Link to='/signup' className='link'>Create an account</Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 };
 
