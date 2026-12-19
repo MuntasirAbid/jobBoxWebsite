@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { FaChevronLeft } from "react-icons/fa";
 import { useSelector } from "react-redux";
 const Sidebar = () => {
@@ -9,6 +9,10 @@ const Sidebar = () => {
 
   const employerRoute = [
     {
+      name: "Overview",
+      path: "employer",
+    },
+    {
       name: "Add job",
       path: "add-job",
     }
@@ -16,15 +20,19 @@ const Sidebar = () => {
 
   const candidateRoute = [
     {
+      name: "Overview",
+      path: "candidate",
+    },
+    {
       name: "Applied jobs",
       path: "applied-jobs",
     }
   ]
 
   return (
-    <div className='bg-primary/10 col-span-2 h-screen sticky top-0'>
-      <ul className='flex flex-col gap-2 w-full h-full  p-3'>
-        <div className='flex justify-between items-center text-primary my-1'>
+    <div className='bg-primary/10 md:col-span-3 lg:col-span-2 md:h-screen md:sticky md:top-0'>
+      <ul className='flex flex-wrap md:flex-col md:flex-nowrap gap-2 w-full h-full p-3'>
+        <div className='flex w-full justify-between items-center text-primary my-1'>
           <Link to='/' className='flex items-center'>
             <FaChevronLeft />
             <h1>Back</h1>
@@ -33,25 +41,25 @@ const Sidebar = () => {
         </div>
         {role === "employer" &&
           employerRoute.map(({ name, path }) => (
-            <li>
-              <Link
-                className='hover:bg-primary hover:text-white bg-primary/10 transition-all w-full block py-2 px-3 rounded-full'
+            <li key={path}>
+              <NavLink
+                className={({ isActive }) => `block w-full rounded-full px-3 py-2 transition-all hover:bg-primary hover:text-white ${isActive ? "bg-primary text-white" : "bg-primary/10"}`}
                 to={path}
               >
                 {name}
-              </Link>
+              </NavLink>
             </li>
           ))
         }
         {role === "candidate" &&
           candidateRoute.map(({ name, path }) => (
-            <li>
-              <Link
-                className='hover:bg-primary hover:text-white bg-primary/10 transition-all w-full block py-2 px-3 rounded-full'
+            <li key={path}>
+              <NavLink
+                className={({ isActive }) => `block w-full rounded-full px-3 py-2 transition-all hover:bg-primary hover:text-white ${isActive ? "bg-primary text-white" : "bg-primary/10"}`}
                 to={path}
               >
                 {name}
-              </Link>
+              </NavLink>
             </li>
           ))
         }

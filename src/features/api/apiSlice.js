@@ -11,7 +11,7 @@ const apiSlice = createApi({
             return headers;
         },
     }),
-    tagTypes: ['jobs', 'job', 'applied'],
+    tagTypes: ['jobs', 'job', 'applied', 'mine'],
     endpoints: (builder) => ({})
 });
 

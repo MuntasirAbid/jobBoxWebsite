@@ -13,9 +13,9 @@ const AppliedJobs = () => {
   return (
     <div className="px-5">
       <h1 className='text-xl font-semibold py-5 text-primary'>Applied for jobs</h1>
-      <div className='grid grid-cols-2 gap-5 pb-5'>
+      <div className='grid lg:grid-cols-2 gap-5 pb-5'>
         {data?.data?.map((job) => (
-          <JobCard jobData={job} />
+          <JobCard key={job._id} jobData={job} />
         ))}
       </div>
     </div>
