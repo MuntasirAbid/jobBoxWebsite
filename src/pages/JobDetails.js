@@ -42,9 +42,6 @@ const JobDetails = () => {
     if (!user.email) {
       return navigate('/login', { state: { path: `/job-details/${id}` } })
     }
-    if (user.role === "employer") {
-      return toast.error("You need a candidate account to apply for jobs")
-    }
     if (!user.role) {
       toast.error('Create a candidate account to apply for jobs')
       return navigate('/register')
@@ -86,17 +83,17 @@ const JobDetails = () => {
   }
 
   return (
-    <div className='pt-14 grid grid-cols-12 gap-5 px-8'>
-      <div className='col-span-9 mb-10'>
+    <div className='pt-14 grid grid-cols-12 gap-5 px-4 md:px-8 pb-5'>
+      <div className='col-span-12 md:col-span-9 md:mb-10 min-w-0'>
         <div className='h-80 rounded-xl overflow-hidden'>
           <img className='h-full w-full object-cover' src={meeting} alt='' />
         </div>
         <div className='space-y-5'>
           <div className='flex justify-between items-center mt-5'>
             <h1 className='text-xl font-semibold text-primary'>{position}</h1>
-            <button onClick={handleApply} disabled={hasApplied} className='btn'>
+            {user.role !== "employer" && <button onClick={handleApply} disabled={hasApplied} className='btn'>
               {hasApplied ? "Applied" : "Apply"}
-            </button>
+            </button>}
           </div>
           <div>
             <h1 className='text-primary text-lg font-medium mb-3'>Overview</h1>
@@ -149,13 +146,13 @@ const JobDetails = () => {
                   <small>{email}</small>
                   <p className='text-lg font-medium'>{question}</p>
                   {reply?.map((item, index) => (
-                    <p key={index} className='flex items-center gap-2 relative left-5'>
+                    <p key={index} className='flex items-center gap-2 ml-5'>
                       <BsArrowReturnRight /> {item}
                     </p>
                   ))}
 
                   {isOwner && <form className='flex gap-3 my-5' onSubmit={(e) => handleReply(e, queryIndex)}>
-                    <input name='reply' placeholder='Reply' type='text' className='w-full' required />
+                    <input name='reply' placeholder='Reply' type='text' className='w-full min-w-0' required />
                     <button
                       className='shrink-0 h-14 w-14 bg-primary/10 border border-primary hover:bg-primary rounded-full transition-all  grid place-items-center text-primary hover:text-white'
                       type='submit'
@@ -173,7 +170,7 @@ const JobDetails = () => {
                 <input
                   placeholder='Ask a question...'
                   type='text'
-                  className='w-full'
+                  className='w-full min-w-0'
                   {...register("question")}
                   required
                 />
@@ -188,7 +185,7 @@ const JobDetails = () => {
           </div>
         </div>
       </div>
-      <div className='col-span-3'>
+      <div className='col-span-12 md:col-span-3'>
         <div className='rounded-xl bg-primary/10 p-5 text-primary space-y-5'>
           <div>
             <p>Experience</p>

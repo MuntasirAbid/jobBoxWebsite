@@ -18,9 +18,9 @@ const AccountCreator = () => {
   }
 
   return (
-    <div className='h-screen pt-14'>
+    <div className='min-h-screen pt-14 px-4'>
       <h1 className='text-center my-10 text-2xl'>Continue as ...</h1>
-      <div className='flex justify-evenly '>
+      <div className='flex flex-col items-center gap-5 md:flex-row md:justify-evenly'>
         <div
           onClick={() => navigate("/register/candidate")}
           className='flex flex-col justify-between md:h-[450px] md:w-96 transition-all rounded-lg p-5 border border-white hover:border-primary hover:shadow-2xl hover:scale-105 group'

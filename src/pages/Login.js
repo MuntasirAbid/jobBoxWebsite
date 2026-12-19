@@ -30,10 +30,10 @@ const Login = () => {
 
   return (
     <div className='flex h-screen items-center'>
-      <div className='w-1/2'>
+      <div className='hidden md:block md:w-1/2'>
         <img src={loginImage} className='h-full w-full' alt='' />
       </div>
-      <div className='w-1/2 grid place-items-center'>
+      <div className='w-full md:w-1/2 grid place-items-center px-4'>
         <div className='bg-[#FFFAF4] rounded-lg grid place-items-center p-10'>
           <h1 className='mb-10 font-medium text-2xl'>Login</h1>
           <form onSubmit={handleSubmit(onSubmit)}>
