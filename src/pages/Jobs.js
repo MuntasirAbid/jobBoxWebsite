@@ -1,52 +1,65 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
 import JobCard from "../components/reusable/JobCard";
 import Loading from "../components/reusable/Loading";
 import { useGetJobQuery } from "../features/job/jobApi";
 
+const filters = ["All", "Remote", "Full time", "Contract", "Part time"];
+
 const Jobs = () => {
-
   const { data, isLoading, isError } = useGetJobQuery();
-
   const [params, setParams] = useSearchParams();
+  const [filter, setFilter] = useState("All");
   const term = params.get("q") || "";
-  const jobs = (data?.data || []).filter((job) =>
-    [job.position, job.companyName, job.location, job.employmentType, ...(job.skills || [])]
-      .join(" ")
-      .toLowerCase()
-      .includes(term.toLowerCase())
-  );
+
+  const jobs = (data?.data || []).filter((job) => {
+    const text = [job.position, job.companyName, job.location, job.employmentType, ...(job.skills || [])].join(" ");
+    const matchesType =
+      filter === "All" || (filter === "Remote" ? /remote/i.test(job.location) : job.employmentType === filter);
+    return matchesType && text.toLowerCase().includes(term.trim().toLowerCase());
+  });
 
   if (isLoading) {
     return <Loading />;
   }
 
-
   return (
-    <div className='pt-14 px-5'>
-      <div className='bg-primary/10 p-5 rounded-2xl flex flex-wrap gap-3 justify-between items-center'>
-        <h1 className='font-semibold text-xl'>Find Jobs</h1>
+    <main className='shell pb-24 pt-4'>
+      <div className='flex flex-wrap items-end justify-between gap-6 border-b border-ink pb-8'>
+        <div>
+          <p className='eyebrow mb-3'>{jobs.length} {jobs.length === 1 ? "position" : "positions"}</p>
+          <h1 className='text-5xl md:text-7xl'>Find jobs</h1>
+        </div>
         <input
           type='search'
           aria-label='Search jobs'
           placeholder='Title, company, skill or location'
-          className='w-full sm:w-96'
+          className='field sm:w-[420px]'
           value={term}
           onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
         />
       </div>
-      {!isError && !jobs.length && <p className='p-5'>No jobs match your search.</p>}
-      {isError && <p className='p-5 text-red-500'>Could not load jobs. Is the API running?</p>}
-      <div className='grid md:grid-cols-2 gap-5 mt-5 pb-5'>
-        {
-          jobs.map(jobData => (
-            <JobCard key={jobData._id} jobData={jobData}></JobCard>
 
-          ))
-        }
+      <div role='group' aria-label='Filter by type' className='mb-2 mt-6 flex flex-wrap gap-2.5'>
+        {filters.map((label) => (
+          <button
+            key={label}
+            type='button'
+            aria-pressed={filter === label}
+            onClick={() => setFilter(label)}
+            className={`min-h-[40px] rounded-full border px-4 text-sm font-medium ${filter === label ? "border-ink bg-ink text-paper" : "border-edge bg-white"}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-    </div>
+
+      {isError && <p className='py-6 text-red-600'>Could not load jobs. Is the API running?</p>}
+      {!isError && !jobs.length && <p className='my-16 font-serif text-3xl text-body'>No roles match that search. Try another keyword.</p>}
+      {jobs.map((jobData) => (
+        <JobCard key={jobData._id} jobData={jobData} />
+      ))}
+    </main>
   );
 };
 
