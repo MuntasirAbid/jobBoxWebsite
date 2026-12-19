@@ -1,70 +1,43 @@
 import React from "react";
-import { NavLink, Link } from "react-router-dom";
-import { FaChevronLeft } from "react-icons/fa";
 import { useSelector } from "react-redux";
+import { NavLink } from "react-router-dom";
+import Logo from "../../components/reusable/Logo";
+import useSignOut from "../../features/auth/useSignOut";
+
+const links = {
+  employer: [["Overview", "employer"], ["Post a job", "add-job"]],
+  candidate: [["Overview", "candidate"], ["Applied jobs", "applied-jobs"]],
+};
+
+const linkClass = ({ isActive }) =>
+  `rounded-full px-3.5 py-2.5 text-[15px] transition-colors ${isActive ? "bg-primary text-white" : "text-[#D3C6D2] hover:bg-white/10"}`;
+
 const Sidebar = () => {
-  const {
-    user: { role },
-  } = useSelector((state) => state.auth);
-
-  const employerRoute = [
-    {
-      name: "Overview",
-      path: "employer",
-    },
-    {
-      name: "Add job",
-      path: "add-job",
-    }
-  ]
-
-  const candidateRoute = [
-    {
-      name: "Overview",
-      path: "candidate",
-    },
-    {
-      name: "Applied jobs",
-      path: "applied-jobs",
-    }
-  ]
+  const { user: { role, firstName, lastName, companyName } } = useSelector((state) => state.auth);
+  const signOut = useSignOut();
+  const name = role === "employer" ? `${firstName} · ${companyName}` : `${firstName} ${lastName}`;
 
   return (
-    <div className='bg-primary/10 md:col-span-3 lg:col-span-2 md:h-screen md:sticky md:top-0'>
-      <ul className='flex flex-wrap md:flex-col md:flex-nowrap gap-2 w-full h-full p-3'>
-        <div className='flex w-full justify-between items-center text-primary my-1'>
-          <Link to='/' className='flex items-center'>
-            <FaChevronLeft />
-            <h1>Back</h1>
-          </Link>
-          <h1 className='text-xl'>Dashboard</h1>
+    <aside className='bg-ink text-paper lg:w-64 lg:shrink-0'>
+      <div className='flex flex-col gap-5 p-5 lg:sticky lg:top-0 lg:h-screen lg:gap-9 lg:py-7'>
+      <div className='px-3.5'><Logo light /></div>
+      <nav aria-label='Dashboard' className='flex flex-wrap gap-1 lg:flex-col'>
+        {(links[role] || []).map(([label, path]) => (
+          <NavLink key={path} to={path} className={linkClass}>{label}</NavLink>
+        ))}
+        <NavLink to='/jobs' className={linkClass}>Browse jobs</NavLink>
+      </nav>
+      <div className='flex items-center gap-3 border-t border-white/15 px-3.5 pt-4 lg:mt-auto'>
+        <div aria-hidden='true' className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-xl'>
+          {firstName?.[0]}
         </div>
-        {role === "employer" &&
-          employerRoute.map(({ name, path }) => (
-            <li key={path}>
-              <NavLink
-                className={({ isActive }) => `block w-full rounded-full px-3 py-2 transition-all hover:bg-primary hover:text-white ${isActive ? "bg-primary text-white" : "bg-primary/10"}`}
-                to={path}
-              >
-                {name}
-              </NavLink>
-            </li>
-          ))
-        }
-        {role === "candidate" &&
-          candidateRoute.map(({ name, path }) => (
-            <li key={path}>
-              <NavLink
-                className={({ isActive }) => `block w-full rounded-full px-3 py-2 transition-all hover:bg-primary hover:text-white ${isActive ? "bg-primary text-white" : "bg-primary/10"}`}
-                to={path}
-              >
-                {name}
-              </NavLink>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+        <div className='min-w-0'>
+          <div className='text-sm font-medium'>{name}</div>
+          <button type='button' className='text-[13px] text-[#B9A8B6] hover:text-white' onClick={signOut}>Sign out</button>
+        </div>
+      </div>
+      </div>
+    </aside>
   );
 };
 

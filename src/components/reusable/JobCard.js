@@ -1,36 +1,20 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
+// One opening in a list.
 const JobCard = ({ jobData }) => {
-  const navigate = useNavigate();
-
-  const { _id, position, companyName, location, employmentType } =
-    jobData || {};
+  const { _id, position, companyName, location, employmentType } = jobData || {};
 
   return (
-    <div
-      key={_id}
-      className='border border-gray-300 shadow-xl p-5 rounded-2xl text-primary'
-    >
-      <div className='flex justify-between  text-primary'>
-        <div>
-          <p className='text-xl'>{position}</p>
-          <small className='text-primary/70 '>
-            by{" "}
-            <span className='font-semibold hover:text-primary cursor-pointer hover:underline transition-all'>
-              {companyName}
-            </span>
-          </small>
-        </div>
-        <p>{location}</p>
+    <Link to={`/job-details/${_id}`} className='group flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line py-7'>
+      <div className='min-w-0 flex-[999_1_300px]'>
+        <div className='font-serif text-3xl leading-tight group-hover:text-primary'>{position}</div>
+        <div className='mt-1.5 text-sm text-muted'>{companyName}</div>
       </div>
-      <div className='flex justify-between items-center mt-5'>
-        <p>{employmentType}</p>
-        <button className='btn' onClick={() => navigate(`/job-details/${_id}`)}>
-          Details
-        </button>
-      </div>
-    </div>
+      <div className='flex-[1_1_180px] text-[15px] text-body'>{location}</div>
+      <div className='flex-[1_1_110px]'><span className='pill'>{employmentType}</span></div>
+      <span className='btn-outline group-hover:border-primary group-hover:bg-primary group-hover:text-white'>Details →</span>
+    </Link>
   );
 };
 

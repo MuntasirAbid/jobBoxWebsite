@@ -3,40 +3,28 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    font-family: "Poppins", sans-serif;
+  body {
+    @apply bg-paper text-ink antialiased;
   }
-
-  [type="text"],
-  [type="email"],
-  [type="url"],
-  [type="password"],
-  [type="number"],
-  [type="date"],
-  [type="datetime-local"],
-  [type="month"],
-  [type="search"],
-  [type="tel"],
-  [type="time"],
-  [type="week"],
-  select,
-  select[multiple] {
-    @apply text-lg py-2 px-5  border border-gray-300 focus:border-primary focus:ring-primary rounded-full;
+  h1, h2, h3 {
+    @apply font-serif font-normal tracking-tight;
   }
-
-  textarea {
-    @apply text-lg py-2 px-5  border border-gray-300 focus:border-primary focus:ring-primary rounded-3xl;
-  }
-
-  [type="checkbox"],
-  [type="radio"] {
-    @apply text-primary focus:border-primary focus:ring-primary h-5 w-5;
-  }
-  [type="checkbox"] {
-    @apply rounded;
+  [type="checkbox"], [type="radio"] {
+    @apply h-5 w-5 text-primary focus:ring-primary;
   }
 }
 
-.btn {
-  @apply px-4 py-2 border border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all hover:px-6 disabled:text-gray-300 disabled:border-gray-300 disabled:hover:px-4 disabled:hover:bg-transparent disabled:cursor-not-allowed;
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 md:px-12; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[15px] font-medium text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-ghost { @apply inline-flex min-h-[44px] items-center justify-center rounded-full border border-ink px-5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper; }
+  .btn-outline { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-edge px-5 text-sm font-medium transition-colors hover:border-primary hover:text-primary; }
+  .eyebrow { @apply text-xs font-medium uppercase tracking-[.14em] text-muted; }
+  .panel { @apply rounded-3xl border border-line bg-white; }
+  .pill { @apply inline-block rounded-full bg-soft px-3 py-1.5 text-[13px] text-primary; }
+  .link { @apply border-b border-current font-medium text-primary; }
+  .lbl { @apply mb-2 block text-sm font-medium; }
+  .field { @apply block min-h-[52px] w-full rounded-full border border-edge bg-white px-5 text-[15px] focus:border-primary focus:ring-primary; }
+  textarea.field { @apply min-h-[180px] rounded-3xl py-4 leading-relaxed; }
+  .field[readonly] { @apply bg-[#F6F3EE] text-body; }
 }

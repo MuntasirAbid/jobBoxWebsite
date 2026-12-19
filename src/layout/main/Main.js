@@ -4,17 +4,13 @@ import Navbar from "./Navbar";
 
 const Main = () => {
   const { pathname } = useLocation();
+  // The sign-in and sign-up pages bring their own split layout.
+  const bare = pathname === "/login" || pathname === "/signup";
 
   return (
-    <div>
-      <Navbar />
-      <div
-        className={` ${
-          pathname === "/" ? "max-w-[1600px] px-5 overflow-x-hidden" : "max-w-7xl"
-        } max-w-[1600px] mx-auto`}
-      >
-        <Outlet />
-      </div>
+    <div className='min-h-screen'>
+      {!bare && <Navbar />}
+      <Outlet />
     </div>
   );
 };
