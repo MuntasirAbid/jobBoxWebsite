@@ -35,7 +35,7 @@ const Login = () => {
           <label className='lbl' htmlFor='password'>Password</label>
           <input className='field' type='password' id='password' required {...register("password")} />
         </div>
-        <button type='submit' className='btn mt-2' disabled={isLoading}>Sign in</button>
+        <button type='submit' className='btn mt-2 min-h-[52px] text-base' disabled={isLoading}>Sign in</button>
         <p className='mt-2 text-center text-[15px] text-body'>
           New to JobBox? <Link to='/signup' className='link'>Create an account</Link>
         </p>
