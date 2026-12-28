@@ -164,7 +164,7 @@ const JobDetails = () => {
                   )}
                   {isOwner && (
                     <form className='mt-4 flex items-center gap-2.5' onSubmit={(e) => handleReply(e, queryIndex)}>
-                      <input name='reply' aria-label='Reply' required className='field min-w-0 flex-1 bg-paper' placeholder={reply?.length ? "Add a follow-up…" : "Write an answer for candidates…"} />
+                      <input name='reply' aria-label='Reply' required className='field min-w-0 flex-1 rounded-full bg-paper px-5' placeholder={reply?.length ? "Add a follow-up…" : "Write an answer for candidates…"} />
                       <button type='submit' className='btn px-6'>Reply</button>
                     </form>
                   )}
@@ -174,7 +174,7 @@ const JobDetails = () => {
             </div>
             {user.role === "candidate" && (
               <form className='mt-6 flex items-center gap-2.5' onSubmit={handleSubmit(handleQuestion)}>
-                <input aria-label='Ask a question' className='field min-w-0 flex-1' placeholder='Ask the hiring team a question…' {...register("question")} required />
+                <input aria-label='Ask a question' className='field min-h-[56px] min-w-0 flex-1 rounded-full px-5' placeholder='Ask the hiring team a question…' {...register("question")} required />
                 <button type='submit' className='btn'>Send</button>
               </form>
             )}

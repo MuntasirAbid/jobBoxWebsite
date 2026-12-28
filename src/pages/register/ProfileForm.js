@@ -52,7 +52,7 @@ const ProfileForm = ({ role, title, children }) => {
             <span className='lbl' id='gender'>Gender</span>
             <div className='flex flex-wrap gap-2'>
               {["male", "female", "other"].map((value) => (
-                <label key={value} className='flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-full border border-edge px-5 text-[15px] capitalize'>
+                <label key={value} className='flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-[14px] border border-edge bg-white px-4 text-[15px] capitalize'>
                   <input type='radio' value={value} {...register("gender")} />
                   {value}
                 </label>
@@ -67,7 +67,7 @@ const ProfileForm = ({ role, title, children }) => {
             <input type='checkbox' id='terms' className='rounded' {...register("term")} />
             I agree to the terms and conditions
           </label>
-          <button type='submit' className='btn' disabled={!term || isLoading}>Finish setup</button>
+          <button type='submit' className='btn min-h-[52px] px-8 text-base' disabled={!term || isLoading}>Finish setup</button>
         </div>
       </form>
     </main>

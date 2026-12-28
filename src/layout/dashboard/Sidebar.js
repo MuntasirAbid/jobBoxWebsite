@@ -10,7 +10,7 @@ const links = {
 };
 
 const linkClass = ({ isActive }) =>
-  `rounded-full px-3.5 py-2.5 text-[15px] transition-colors ${isActive ? "bg-primary text-white" : "text-[#D3C6D2] hover:bg-white/10"}`;
+  `flex min-h-[44px] items-center rounded-xl px-3.5 text-[15px] transition-colors ${isActive ? "bg-paper font-medium text-ink" : "text-[#D3C6D2] hover:bg-white/10 hover:text-white"}`;
 
 const Sidebar = () => {
   const { user: { role, firstName, lastName, companyName } } = useSelector((state) => state.auth);

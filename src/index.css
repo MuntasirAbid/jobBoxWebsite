@@ -22,9 +22,10 @@
   .eyebrow { @apply text-xs font-medium uppercase tracking-[.14em] text-muted; }
   .panel { @apply rounded-3xl border border-line bg-white; }
   .pill { @apply inline-block rounded-full bg-soft px-3 py-1.5 text-[13px] text-primary; }
+  .add { @apply inline-flex min-h-[44px] items-center rounded-full border border-dashed border-[#A99FB0] px-[18px] text-sm font-medium text-primary hover:border-solid hover:border-primary; }
   .link { @apply border-b border-current font-medium text-primary; }
   .lbl { @apply mb-2 block text-sm font-medium; }
-  .field { @apply block min-h-[52px] w-full rounded-full border border-edge bg-white px-5 text-[15px] focus:border-primary focus:ring-primary; }
-  textarea.field { @apply min-h-[180px] rounded-3xl py-4 leading-relaxed; }
+  .field { @apply block min-h-[52px] w-full rounded-[14px] border border-edge bg-white px-5 text-[15px] focus:border-primary focus:ring-primary; }
+  textarea.field { @apply min-h-[180px] py-4 leading-relaxed; }
   .field[readonly] { @apply bg-[#F6F3EE] text-body; }
 }

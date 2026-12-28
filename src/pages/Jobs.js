@@ -34,7 +34,7 @@ const Jobs = () => {
           type='search'
           aria-label='Search jobs'
           placeholder='Title, company, skill or location'
-          className='field sm:w-[420px]'
+          className='field rounded-full px-5 sm:w-[420px]'
           value={term}
           onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
         />
