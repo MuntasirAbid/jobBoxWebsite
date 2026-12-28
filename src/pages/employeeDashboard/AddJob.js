@@ -17,13 +17,13 @@ const ItemList = ({ name, title, one, example, control, register }) => {
       <div className='flex flex-col gap-2.5'>
         {fields.map((item, index) => (
           <div key={item.id} className='flex items-center gap-3'>
-            <span className='w-6 text-[13px] text-primary'>{index + 1}</span>
+            <span className='w-6 text-[13px] text-primary'>{String(index + 1).padStart(2, "0")}</span>
             <input className='field min-w-0 flex-1' aria-label={`${one} ${index + 1}`} placeholder={example} {...register(`${name}.${index}.value`)} />
             <button type='button' className='text-sm text-muted hover:text-primary' onClick={() => remove(index)}>Remove</button>
           </div>
         ))}
       </div>
-      <button type='button' className='btn-outline mt-3' onClick={() => append({ value: "" })}>+ Add {one}</button>
+      <button type='button' className='add mt-3' onClick={() => append({ value: "" })}>+ Add {one}</button>
     </section>
   );
 };
@@ -86,8 +86,8 @@ const AddJob = () => {
         <ItemList name='responsibilities' title='Responsibilities' one='responsibility' example='e.g. Review pull requests' {...lists} />
         <ItemList name='requirements' title='Requirements' one='requirement' example='e.g. Strong JavaScript fundamentals' {...lists} />
         <div className='flex flex-wrap justify-end gap-3 border-t border-line pt-7'>
-          <Link to='/dashboard/employer' className='btn-outline min-h-[48px] px-6'>Cancel</Link>
-          <button type='submit' className='btn' disabled={isLoading}>Publish position</button>
+          <Link to='/dashboard/employer' className='btn-outline min-h-[52px] px-6'>Cancel</Link>
+          <button type='submit' className='btn min-h-[52px] px-8' disabled={isLoading}>Publish position</button>
         </div>
       </form>
     </div>
