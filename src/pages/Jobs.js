@@ -30,14 +30,17 @@ const Jobs = () => {
           <p className='eyebrow mb-3'>{jobs.length} {jobs.length === 1 ? "position" : "positions"}</p>
           <h1 className='text-5xl md:text-7xl'>Find jobs</h1>
         </div>
-        <input
-          type='search'
-          aria-label='Search jobs'
-          placeholder='Title, company, skill or location'
-          className='field rounded-full px-5 sm:w-[420px]'
-          value={term}
-          onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
-        />
+        <div className='flex min-w-[260px] items-center gap-2.5 rounded-full border border-edge bg-white px-5 sm:w-[420px]'>
+          <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#6B6570' strokeWidth='1.8' strokeLinecap='round' aria-hidden='true' className='shrink-0'><circle cx='11' cy='11' r='7' /><path d='m20 20-3.5-3.5' /></svg>
+          <input
+            type='search'
+            aria-label='Search jobs'
+            placeholder='Title, company, skill or location'
+            className='min-h-[52px] min-w-0 flex-1 border-0 bg-transparent px-0 text-[15px] focus:ring-0'
+            value={term}
+            onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+          />
+        </div>
       </div>
 
       <div role='group' aria-label='Filter by type' className='mb-2 mt-6 flex flex-wrap gap-2.5'>
