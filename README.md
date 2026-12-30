@@ -19,6 +19,16 @@ API: [jobBoxWebsite-server](https://github.com/MuntasirAbid/jobBoxWebsite-server
 | Employer | `employer.demo@example.com` | `Demo@12345` |
 | Candidate | `candidate.demo@example.com` | `Demo@12345` |
 
+## Screenshots
+
+All 15 pages are in [`docs/screenshots/desktop`](docs/screenshots/desktop) and
+[`docs/screenshots/mobile`](docs/screenshots/mobile).
+
+![Home](docs/screenshots/desktop/01-home.png)
+![Job details](docs/screenshots/desktop/04-job-details.png)
+![Employer dashboard](docs/screenshots/desktop/12-employer-dashboard.png)
+![Candidate dashboard](docs/screenshots/desktop/09-candidate-dashboard.png)
+
 ## Run it
 
 Start the API first, then:
