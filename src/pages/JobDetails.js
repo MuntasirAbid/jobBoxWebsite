@@ -20,7 +20,7 @@ const Numbered = ({ title, items }) =>
       <h2 className='mb-4 text-3xl'>{title}</h2>
       {items.map((item, index) => (
         <div key={index} className='flex gap-3.5 border-b border-line py-3 leading-relaxed'>
-          <span className='text-primary'>{String(index + 1).padStart(2, "0")}</span>
+          <span className='w-6 shrink-0 text-primary'>{String(index + 1).padStart(2, "0")}</span>
           {item}
         </div>
       ))}
@@ -116,9 +116,14 @@ const JobDetails = () => {
             </p>
           )
         ) : user.role !== "employer" ? (
-          <button type='button' onClick={handleApply} disabled={hasApplied} className='btn'>
-            {hasApplied ? "Applied" : "Apply for this role →"}
-          </button>
+          hasApplied ? (
+            <span className='inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#EAF2EC] px-6 font-medium text-[#24603A]'>
+              <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'><path d='m5 12 5 5 9-10' /></svg>
+              Applied
+            </span>
+          ) : (
+            <button type='button' onClick={handleApply} className='btn'>Apply for this role →</button>
+          )
         ) : null}
       </div>
 

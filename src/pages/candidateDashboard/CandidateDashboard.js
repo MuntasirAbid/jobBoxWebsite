@@ -28,7 +28,7 @@ const CandidateDashboard = () => {
         <h2 className='text-4xl'>Jobs to explore</h2>
         <Link to='/jobs' className='border-b border-current text-[15px] font-medium'>See all</Link>
       </div>
-      {open.slice(-4).reverse().map((job) => <JobCard key={job._id} jobData={job} />)}
+      {open.slice(-4).reverse().map((job) => <JobCard key={job._id} jobData={job} compact />)}
     </>
   );
 };
